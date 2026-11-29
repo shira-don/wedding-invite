@@ -467,5 +467,6 @@ load().then(d => {
   showTab(['lms', 'tune', 'raffle'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'lms');
 });
 </script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

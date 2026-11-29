@@ -527,5 +527,6 @@ fetch(SEATS_URL + '?view=seats')
     requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
   });
 </script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

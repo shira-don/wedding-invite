@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>LED Wall — Shira &amp; Leendon</title>
+  <meta name="theme-color" content="#7b5ea7" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%9B%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="fonts/google-fonts.css" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Montserrat', sans-serif; font-weight: 300; color: #3a3a3a; line-height: 1.5;
+      background: linear-gradient(180deg, #faf7ff, #efe8f6); min-height: 100vh; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 1.4rem 1rem 3rem; }
+    header { text-align: center; margin-bottom: 1.4rem; }
+    .kicker { font-size: .66rem; letter-spacing: 3px; text-transform: uppercase; color: #7b5ea7; }
+    h1 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 2rem; letter-spacing: 3px; color: #5e4590; }
+    .status { display: inline-block; margin-top: .5rem; padding: .3rem .8rem; border-radius: 999px; font-size: .74rem; background: #fff; border: 1px solid rgba(123,94,167,.3); color: #8a8398; }
+    .status.ok { color: #52734d; border-color: rgba(82,115,77,.4); }
+    .links { list-style: none; display: grid; gap: .8rem; }
+    .links a { display: flex; gap: 1rem; align-items: center; padding: 1rem 1.2rem; background: #fff; border: 1px solid rgba(168,155,187,.35);
+      border-radius: 14px; text-decoration: none; color: inherit; }
+    .links a:hover, .links a:focus-visible { border-color: #7b5ea7; outline: none; }
+    .ic { font-size: 1.8rem; width: 2.4rem; text-align: center; }
+    .links b { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.35rem; color: #5e4590; line-height: 1.2; }
+    .links small { font-size: .8rem; color: #6c6578; }
+    .net { color: #b0596f; font-weight: 500; }
+    .tips { margin-top: 1.6rem; font-size: .82rem; color: #6c6578; }
+    .tips li { margin: .3rem 0 0 1.1rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="kicker">Shira &amp; Leendon · LED wall operator</p>
+      <h1>LED Wall</h1>
+      <p class="status" id="status">Checking offline copy…</p>
+    </header>
+
+    <ul class="links">
+      <li><a href="idle-petals.html" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🌸</span><span><b>Idle screen</b>
+        <small>Monogram with falling petals. Show it whenever nothing else is on the wall.</small></span></a></li>
+      <li><a href="games.html?present=tune" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🎵</span><span><b>Guess the Tune</b>
+        <small>7:25 PM. Click or → for the next slide; 2 and 3 play hints. <span class="net">Needs internet: the clips stream from YouTube.</span></small></span></a></li>
+      <li><a href="games.html?present=lms" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🙋</span><span><b>Last Man Standing</b>
+        <small>7:45 PM. Click or → for the next question.</small></span></a></li>
+      <li><a href="raffle.html" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🎟️</span><span><b>Raffle draw</b>
+        <small>Six draws, 6:12 to 9:00 PM. Use this same laptop and browser every time; it remembers the winners. Never press Reset.</small></span></a></li>
+    </ul>
+
+    <ul class="tips">
+      <li>Before the event, open this page once on the LED laptop while it has internet. When the line above turns green, the pages also work without wifi.</li>
+      <li>Press <b>F</b> on any screen for full screen, and <b>Esc</b> to leave it.</li>
+      <li>The wall is 1920 × 1080: set the laptop's display output to that resolution.</li>
+    </ul>
+  </div>
+<script>
+const status = document.getElementById('status');
+if (!('serviceWorker' in navigator)) status.textContent = 'This browser can’t save an offline copy. Use Chrome.';
+else navigator.serviceWorker.register('sw.js')
+  .then(() => navigator.serviceWorker.ready)
+  .then(() => caches.open('led-v1')).then(c => c.keys())
+  .then(keys => {
+    status.textContent = keys.length ? 'Saved for offline use ✓' : 'Saving offline copy… reload in a moment';
+    status.classList.toggle('ok', keys.length > 0);
+  })
+  .catch(() => { status.textContent = 'Offline copy not saved. Reload while online.'; });
+</script>
+</body>
+</html>

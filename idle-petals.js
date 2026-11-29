@@ -2,8 +2,8 @@ const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
 // Watercolor petals and leaves cut from Canva graphics, so they match the bouquet art.
 const load = names => names.map(n => Object.assign(new Image(), { src: `images/petals/${n}.png` }));
-const sprites = load(['petal-white', 'petal-sheer', 'petal-sheer-lilac', 'petal-pink', 'petal-pink-lilac', 'petal-curl', 'petal-curl-lilac']);
-const leaves = load(['leaf-dark', 'leaf-pale']);
+let sprites = load(['petal-white', 'petal-sheer', 'petal-sheer-lilac', 'petal-pink', 'petal-pink-lilac', 'petal-curl', 'petal-curl-lilac']);
+let leaves = load(['leaf-dark', 'leaf-pale']);
 
 let W, H, petals = [];
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -61,4 +61,11 @@ document.addEventListener('keydown', e => {
   if (document.fullscreenElement) document.exitFullscreen();
   else document.documentElement.requestFullscreen().catch(() => {});
 });
-Promise.all([...sprites, ...leaves].map(i => i.decode())).then(() => requestAnimationFrame(frame));
+// Start with whatever loaded, so one missing image can't stop the whole animation.
+Promise.allSettled([...sprites, ...leaves].map(i => i.decode())).then(() => {
+  const ok = i => i.naturalWidth > 0;
+  sprites = sprites.filter(ok); leaves = leaves.filter(ok);
+  if (!leaves.length) leaves = sprites;
+  if (!sprites.length) sprites = leaves;
+  if (sprites.length) { petals.forEach(p => spawn(p, true)); requestAnimationFrame(frame); }
+});
