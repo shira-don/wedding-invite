@@ -27,6 +27,34 @@ const sprites = TINTS.map(([inner, outer]) => {
   return s;
 });
 
+// Sage leaves to match the greenery in the corner bouquets.
+const leaves = [['#c3d3b8', '#6f8f69'], ['#b4c8aa', '#5d7d58'], ['#d0dcc6', '#86a07e']].map(([light, dark]) => {
+  const s = document.createElement('canvas'), w = 64, h = 96;
+  s.width = w; s.height = h;
+  const c = s.getContext('2d');
+  c.translate(w / 2, h / 2);
+  const g = c.createLinearGradient(-16, 0, 16, 0);
+  g.addColorStop(0, light);
+  g.addColorStop(1, dark);
+  c.fillStyle = g;
+  c.beginPath();
+  c.moveTo(0, -46);
+  c.bezierCurveTo(22, -24, 20, 20, 0, 42);
+  c.bezierCurveTo(-20, 20, -22, -24, 0, -46);
+  c.fill();
+  c.strokeStyle = 'rgba(60,85,55,.35)';
+  c.lineWidth = 1.4;
+  c.beginPath();
+  c.moveTo(0, -40);
+  c.lineTo(0, 46);
+  for (let y = -26; y <= 22; y += 12) {
+    c.moveTo(0, y + 6); c.lineTo(11, y - 2);
+    c.moveTo(0, y + 6); c.lineTo(-11, y - 2);
+  }
+  c.stroke();
+  return s;
+});
+
 let W, H, petals = [];
 const rnd = (a, b) => a + Math.random() * (b - a);
 function spawn(p, anywhere) {
@@ -40,7 +68,7 @@ function spawn(p, anywhere) {
     sway: rnd(.25, .6), phase: rnd(0, 6.28),
     spin: rnd(-1.2, 1.2), angle: rnd(0, 6.28),
     flip: rnd(.8, 2), alpha: .75 + depth * .25,
-    sprite: sprites[Math.floor(Math.random() * sprites.length)],
+    sprite: (pool => pool[Math.floor(Math.random() * pool.length)])(Math.random() < .3 ? leaves : sprites),
   });
   return p;
 }
