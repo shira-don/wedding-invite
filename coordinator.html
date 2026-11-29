@@ -29,6 +29,16 @@
     .times .go { display: inline-block; margin: .25rem 0 .1rem; padding: .3rem .75rem; border-radius: 999px; background: #7b5ea7; color: #fff; font-weight: 600; font-size: .8rem; text-decoration: none; box-shadow: 0 0 0 3px #e6dcf3; }
     .times .go:hover, .times .go:focus-visible { background: #5e4590; }
     @media print { .times .go { background: none; color: #5e4590; box-shadow: none; padding: 0; text-decoration: underline; } }
+    .dash-sec { margin: .7rem 0 .35rem; font-size: .66rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: #52734d; }
+    .dash h2 + .dash-sec { margin-top: 0; }
+    .dash-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .5rem; }
+    .dash-tile { display: flex; gap: .65rem; align-items: center; padding: .6rem .75rem; border: 1px solid rgba(123,94,167,.3); border-radius: 12px;
+      background: #faf7ff; color: #3a3a3a; text-decoration: none; }
+    .dash-tile:hover, .dash-tile:focus-visible { border-color: #7b5ea7; background: #f3eef9; }
+    .dash-ic { font-size: 1.35rem; line-height: 1; }
+    .dash-tile b { display: block; font-weight: 600; font-size: .85rem; color: #5e4590; }
+    .dash-tile small { display: block; font-size: .7rem; color: #8a8398; line-height: 1.35; }
+    @media print { .dash { display: none; } }
     .notes { padding-left: 1.1rem; font-size: .85rem; display: grid; gap: .35rem; }
     .notes li::marker { color: #9fbb99; }
 
@@ -141,6 +151,28 @@
     </header>
 
     <div id="msg"></div>
+    <section class="card-box dash" id="dashboard">
+      <h2>Dashboard</h2>
+      <p class="dash-sec">Day-of</p>
+      <div class="dash-grid">
+        <a class="dash-tile" href="photos.html" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true">📷</span><span><b>Photo order</b><small>Who goes in each group after the ceremony</small></span></a>
+        <a class="dash-tile" href="seat-plan.html" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true">🪑</span><span><b>Seat plan</b><small>Find a guest's table</small></span></a>
+      </div>
+      <p class="dash-sec">Games &amp; LED wall</p>
+      <div class="dash-grid">
+        <a class="dash-tile" href="games.html#tune" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true">🎵</span><span><b>Guess the Tune</b><small>Songs, clips and rules for the host</small></span></a>
+        <a class="dash-tile" href="games.html#lms" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true">🙋</span><span><b>Last Man Standing</b><small>Questions, answers and tiebreakers</small></span></a>
+        <a class="dash-tile" href="games.html#raffle" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true">🎁</span><span><b>Raffle prizes &amp; schedule</b><small>Six draws and what's drawn in each</small></span></a>
+        <a class="dash-tile" href="raffle.html" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true">🎟️</span><span><b>Raffle draw</b><small>Open on the LED laptop for every draw</small></span></a>
+        <a class="dash-tile" href="idle.html" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true">🖥️</span><span><b>LED idle screen</b><small>Monogram loop between program parts</small></span></a>
+      </div>
+      <p class="dash-sec">For vendors</p>
+      <div class="dash-grid">
+        <a class="dash-tile" href="pegs.html#monograms" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true">💜</span><span><b>Monograms</b><small>Full-res files, transparent PNGs</small></span></a>
+        <a class="dash-tile" href="pegs.html#flowers" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true">💐</span><span><b>Flowers &amp; set-up</b><small>Bouquets, boutonnieres, aisle</small></span></a>
+        <a class="dash-tile" href="pegs.html#prenup" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true">🖼️</span><span><b>Pre-nup photos</b><small>Highlights and full-res downloads</small></span></a>
+      </div>
+    </section>
     <section class="card-box"><h2>The day</h2><ul class="times" id="times"></ul></section>
     <section class="card-box"><h2>Keep in mind</h2><ul class="notes" id="notes"></ul></section>
 
@@ -171,10 +203,6 @@
 
     <footer>
       <button type="button" class="print-btn" onclick="print()">Print all maps</button>
-      <a href="photos.html">Photo order after the ceremony: who goes in each group →</a>
-      <a href="pegs.html">Pegs: monograms, flowers &amp; pre-nup photos (full res for vendors) →</a>
-      <a href="seat-plan.html">Find a guest's table on the seat plan →</a>
-      <a href="games.html">Games &amp; raffle: questions, answers and LED slides →</a>
       <p>Suppliers, contacts and arrival times come from the SUPPLIERS DIRECTORY tab of the planner sheet. TBC means it isn't filled in there yet.</p>
     </footer>
   </div>
