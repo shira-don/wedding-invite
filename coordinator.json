@@ -68,7 +68,10 @@
     ],
     [
       "6:15 PM",
-      "Dinner is served (Acsions dinner set)"
+      "Dinner is served (Acsions dinner set)",
+      "",
+      false,
+      "idle-petals-4x3.html"
     ],
     [
       "6:45 PM",
