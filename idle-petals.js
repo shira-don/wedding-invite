@@ -1,59 +1,9 @@
 const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
-const TINTS = [['#f6eefc', '#c7a9ea'], ['#f3e6f7', '#b48fdf'], ['#fbe9ef', '#e6a6c0'], ['#efe7fb', '#a383d6'], ['#fdeef3', '#efb8cb']];
-
-// Pre-draw one sprite per tint so each frame only stamps images.
-const sprites = TINTS.map(([inner, outer]) => {
-  const s = document.createElement('canvas'), w = 64, h = 96;
-  s.width = w; s.height = h;
-  const c = s.getContext('2d');
-  c.translate(w / 2, h / 2);
-  const g = c.createRadialGradient(-6, -14, 4, 0, 0, 52);
-  g.addColorStop(0, inner);
-  g.addColorStop(1, outer);
-  c.fillStyle = g;
-  c.beginPath();
-  c.moveTo(0, -44);
-  c.bezierCurveTo(30, -30, 28, 22, 2, 44);
-  c.quadraticCurveTo(0, 38, -2, 44);
-  c.bezierCurveTo(-28, 22, -30, -30, 0, -44);
-  c.fill();
-  c.strokeStyle = 'rgba(150,110,180,.18)';
-  c.lineWidth = 1.2;
-  c.beginPath();
-  c.moveTo(0, -36);
-  c.quadraticCurveTo(4, 0, 0, 38);
-  c.stroke();
-  return s;
-});
-
-// Sage leaves to match the greenery in the corner bouquets.
-const leaves = [['#c3d3b8', '#6f8f69'], ['#b4c8aa', '#5d7d58'], ['#d0dcc6', '#86a07e']].map(([light, dark]) => {
-  const s = document.createElement('canvas'), w = 64, h = 96;
-  s.width = w; s.height = h;
-  const c = s.getContext('2d');
-  c.translate(w / 2, h / 2);
-  const g = c.createLinearGradient(-16, 0, 16, 0);
-  g.addColorStop(0, light);
-  g.addColorStop(1, dark);
-  c.fillStyle = g;
-  c.beginPath();
-  c.moveTo(0, -46);
-  c.bezierCurveTo(22, -24, 20, 20, 0, 42);
-  c.bezierCurveTo(-20, 20, -22, -24, 0, -46);
-  c.fill();
-  c.strokeStyle = 'rgba(60,85,55,.35)';
-  c.lineWidth = 1.4;
-  c.beginPath();
-  c.moveTo(0, -40);
-  c.lineTo(0, 46);
-  for (let y = -26; y <= 22; y += 12) {
-    c.moveTo(0, y + 6); c.lineTo(11, y - 2);
-    c.moveTo(0, y + 6); c.lineTo(-11, y - 2);
-  }
-  c.stroke();
-  return s;
-});
+// Watercolor petals and leaves cut from Canva graphics, so they match the bouquet art.
+const load = names => names.map(n => Object.assign(new Image(), { src: `images/petals/${n}.png` }));
+const sprites = load(['petal-white', 'petal-sheer', 'petal-sheer-lilac', 'petal-pink', 'petal-pink-lilac', 'petal-curl', 'petal-curl-lilac']);
+const leaves = load(['leaf-dark', 'leaf-pale']);
 
 let W, H, petals = [];
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -62,12 +12,12 @@ function spawn(p, anywhere) {
   Object.assign(p, {
     x: rnd(-.1, 1.05) * W,
     y: anywhere ? rnd(-.1, 1) * H : rnd(-.15, -.03) * H,
-    size: (.028 + depth * .04) * H,
+    size: (.035 + depth * .045) * H,   // longest side
     fall: (.03 + depth * .05) * H,
     drift: rnd(.02, .06) * W,
     sway: rnd(.25, .6), phase: rnd(0, 6.28),
     spin: rnd(-1.2, 1.2), angle: rnd(0, 6.28),
-    flip: rnd(.8, 2), alpha: .75 + depth * .25,
+    flip: rnd(.8, 2), alpha: .8 + depth * .2, mirror: Math.random() < .5 ? -1 : 1,
     sprite: (pool => pool[Math.floor(Math.random() * pool.length)])(Math.random() < .3 ? leaves : sprites),
   });
   return p;
@@ -96,8 +46,9 @@ function frame(now) {
     ctx.globalAlpha = p.alpha;
     ctx.translate(p.x, p.y);
     ctx.rotate(p.angle);
-    ctx.scale(1, .35 + .65 * Math.abs(Math.cos(t * p.flip + p.phase)));   // tumbling: the petal turns edge-on and back
-    ctx.drawImage(p.sprite, -p.size / 3, -p.size / 2, p.size * 2 / 3, p.size);
+    ctx.scale(p.mirror, .35 + .65 * Math.abs(Math.cos(t * p.flip + p.phase)));   // tumbling: the petal turns edge-on and back
+    const img = p.sprite, k = p.size / Math.max(img.naturalWidth, img.naturalHeight);
+    ctx.drawImage(img, -img.naturalWidth * k / 2, -img.naturalHeight * k / 2, img.naturalWidth * k, img.naturalHeight * k);
     ctx.restore();
   }
   requestAnimationFrame(frame);
@@ -110,4 +61,4 @@ document.addEventListener('keydown', e => {
   if (document.fullscreenElement) document.exitFullscreen();
   else document.documentElement.requestFullscreen().catch(() => {});
 });
-requestAnimationFrame(frame);
+Promise.all([...sprites, ...leaves].map(i => i.decode())).then(() => requestAnimationFrame(frame));
