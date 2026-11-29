@@ -50,7 +50,7 @@ function resize() {
   W = innerWidth; H = innerHeight;
   canvas.width = W * dpr; canvas.height = H * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const count = Math.round(W * H / 30000);
+  const count = Math.round(W * H / 14000);
   petals = Array.from({ length: count }, () => spawn({}, true));
 }
 
