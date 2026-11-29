@@ -27,7 +27,13 @@
     .peg h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.3rem; line-height: 1.2; color: #5e4590; }
     .peg p { font-size: .84rem; margin-top: .3rem; }
 
-    .prenup { margin-top: 2rem; }
+    .tabs { position: sticky; top: 0; z-index: 5; display: flex; gap: .4rem; padding: .5rem 0 .8rem; background: linear-gradient(180deg, #f6f1fb 75%, rgba(246,241,251,0)); }
+    .tabs button { flex: 1; padding: .65rem .4rem; border: 1px solid rgba(123,94,167,.35); border-radius: 999px; background: #fff;
+      font: 500 .68rem 'Montserrat', sans-serif; letter-spacing: 1.5px; text-transform: uppercase; color: #5e4590; cursor: pointer; }
+    .tabs button[aria-selected="true"] { background: #7b5ea7; border-color: #7b5ea7; color: #fff; }
+    .panel[hidden] { display: none; }
+    .peg img.fit { aspect-ratio: 1; object-fit: contain; background: #fff; padding: .8rem; }
+    .peg .dl { display: inline-block; margin-top: .5rem; color: #7b5ea7; font-weight: 500; font-size: .78rem; text-decoration: none; }
     .sec-h { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.8rem; letter-spacing: 2px; color: #5e4590; text-align: center; }
     .sec-sub { font-size: .78rem; color: #8a8398; text-align: center; margin: .2rem auto 1rem; max-width: 560px; }
     .sec-sub a { color: #7b5ea7; }
@@ -39,7 +45,7 @@
     .shots.big .shot img { aspect-ratio: 4 / 3; }
     .shot figcaption { display: flex; justify-content: space-between; align-items: center; gap: .4rem; padding: .35rem .55rem; font-size: .7rem; color: #8a8398; }
     .shot .dl { color: #7b5ea7; font-weight: 500; text-decoration: none; white-space: nowrap; }
-    @media print { .prenup { break-before: page; } .shot .dl { display: none; } }
+    @media print { .tabs, .dl { display: none; } .panel, .panel[hidden] { display: block !important; } .panel + .panel { break-before: page; } }
     footer { text-align: center; margin-top: 1.6rem; font-size: .75rem; color: #8a8398; display: grid; gap: .5rem; justify-items: center; }
     footer a { color: #7b5ea7; }
     .btn { padding: .6rem 1.4rem; border: 0; border-radius: 4px; background: #7b5ea7; color: #fff; font: 500 .7rem 'Montserrat', sans-serif;
@@ -60,9 +66,40 @@
     <header>
       <p class="kicker">Shira &amp; Leendon · December 6, 2026</p>
       <h1>Peg Inspirations</h1>
-      <p class="sub">White calla lilies, lavender, eucalyptus and lilac ribbon. Tap a photo to see it full size.</p>
+      <p class="sub">Monograms, flower and set-up pegs, and pre-nup photos. Tap any image to see it full size.</p>
     </header>
 
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="monograms">Monograms</button>
+      <button type="button" role="tab" data-tab="flowers">Flowers &amp; set-up</button>
+      <button type="button" role="tab" data-tab="prenup">Pre-nup photos</button>
+    </nav>
+
+    <section class="panel" id="monograms" data-panel="monograms">
+      <h2 class="sec-h">Monograms</h2>
+      <p class="sec-sub">For stationery, signage, the cake, the LED wall and souvenirs.</p>
+      <ul class="pegs">
+      <li class="peg">
+        <a href="images/pegs/monogram-wreath.jpg" target="_blank" rel="noopener"><img class="fit" src="images/pegs/monogram-wreath.jpg" alt="SL monogram in lilac inside a watercolour floral wreath with the date 12 · 06 · 2026" loading="lazy" /></a>
+        <div><h2>Monogram with wreath</h2><p>Lilac SL monogram in a watercolour wreath of lilac roses and greenery, with 12 · 06 · 2026. 2000 × 2000 JPG.</p>
+          <a class="dl" href="images/pegs/monogram-wreath.jpg" download>Download full res</a></div>
+      </li>
+      <li class="peg">
+        <a href="images/pegs/monogram-purple.png" target="_blank" rel="noopener"><img class="fit" src="images/pegs/monogram-purple.png" alt="Glossy purple intertwined SL monogram" loading="lazy" /></a>
+        <div><h2>Monogram, purple</h2><p>The SL monogram alone in glossy purple. 1215 × 1295 PNG.</p>
+          <a class="dl" href="images/pegs/monogram-purple.png" download>Download full res</a></div>
+      </li>
+      <li class="peg">
+        <a href="images/pegs/monogram-black.png" target="_blank" rel="noopener"><img class="fit" src="images/pegs/monogram-black.png" alt="Glossy black intertwined SL monogram" loading="lazy" /></a>
+        <div><h2>Monogram, black</h2><p>The SL monogram alone in glossy black, for engraving, stamps or one-colour printing. 1215 × 1295 PNG.</p>
+          <a class="dl" href="images/pegs/monogram-black.png" download>Download full res</a></div>
+      </li>
+      </ul>
+    </section>
+
+    <section class="panel" id="flowers" data-panel="flowers" hidden>
+      <h2 class="sec-h">Flowers &amp; set-up</h2>
+      <p class="sec-sub">White calla lilies, lavender, eucalyptus and lilac ribbon.</p>
     <ul class="pegs">
       <li class="peg">
         <a href="images/pegs/bride-bouquet.jpg" target="_blank" rel="noopener"><img src="images/pegs/bride-bouquet.jpg" alt="Bride holding a cascading bouquet of white calla lilies and lilac orchids" loading="lazy" /></a>
@@ -95,8 +132,9 @@
           <p>Paper cones of white petals tied with twine to the aisle chairs, printed with greenery, "S &amp; L" and 12.06.2026.</p></div>
       </li>
     </ul>
+    </section>
 
-    <section class="prenup" id="prenup">
+    <section class="panel prenup" id="prenup" data-panel="prenup" hidden>
       <h2 class="sec-h">Pre-nup photos</h2>
       <p class="sec-sub">Full-resolution originals (about 12 MB each) for vendors. Tap a photo to view it full size, or download it.
         <a href="https://drive.google.com/drive/folders/1k7bS9Ok3ene9cKwkXKYYThqeghpRXuG5" target="_blank" rel="noopener">Open the whole folder in Google Drive →</a></p>
@@ -144,6 +182,17 @@
       <a href="coordinator.html">← Back to the coordinator page</a>
       <p>Flower and set-up pegs are also on the MOODBOARD tab of the planner sheet.</p>
     </footer>
+    <script>
+      const tabs = document.querySelectorAll('.tabs button');
+      function show(id) {
+        tabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
+        document.querySelectorAll('.panel').forEach(p => { p.hidden = p.dataset.panel !== id; });
+        history.replaceState(null, '', '#' + id);
+      }
+      tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+      const start = location.hash.slice(1);
+      show([...tabs].some(b => b.dataset.tab === start) ? start : 'monograms');
+    </script>
   </div>
 </body>
 </html>
