@@ -51,12 +51,12 @@ function spawn(p, anywhere) {
   Object.assign(p, {
     x: rnd(-.1, 1.05) * W,
     y: anywhere ? rnd(-.1, 1) * H : rnd(-.15, -.03) * H,
-    size: (.012 + depth * .02) * H,
+    size: (.028 + depth * .04) * H,
     fall: (.03 + depth * .05) * H,
     drift: rnd(.02, .06) * W,
     sway: rnd(.25, .6), phase: rnd(0, 6.28),
     spin: rnd(-1.2, 1.2), angle: rnd(0, 6.28),
-    flip: rnd(.8, 2), alpha: .55 + depth * .4,
+    flip: rnd(.8, 2), alpha: .75 + depth * .25,
     sprite: sprites[Math.floor(Math.random() * sprites.length)],
   });
   return p;
@@ -67,7 +67,7 @@ function resize() {
   W = innerWidth; H = innerHeight;
   canvas.width = W * dpr; canvas.height = H * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const count = Math.round(W * H / 26000);
+  const count = Math.round(W * H / 30000);
   petals = Array.from({ length: count }, () => spawn({}, true));
 }
 
