@@ -1,6 +1,6 @@
 const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
-const TINTS = [['#ffffff', '#e7dcf3'], ['#f3e6f7', '#c9aee6'], ['#fbe9ef', '#eab9cc'], ['#efe7fb', '#b598dc'], ['#fffaf2', '#efdcc6']];
+const TINTS = [['#f6eefc', '#c7a9ea'], ['#f3e6f7', '#b48fdf'], ['#fbe9ef', '#e6a6c0'], ['#efe7fb', '#a383d6'], ['#fdeef3', '#efb8cb']];
 
 // Pre-draw one sprite per tint so each frame only stamps images.
 const sprites = TINTS.map(([inner, outer]) => {
@@ -50,7 +50,7 @@ function resize() {
   W = innerWidth; H = innerHeight;
   canvas.width = W * dpr; canvas.height = H * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const count = Math.round(W * H / 14000);
+  const count = Math.round(W * H / 9000);
   petals = Array.from({ length: count }, () => spawn({}, true));
 }
 
