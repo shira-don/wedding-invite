@@ -304,7 +304,7 @@ function renderPrizes(d, raffle) {
   const flag = k => p[k] ? '<b>Prize' + (count(p[k].items) > 1 ? 's' : '') + ':</b> ' + p[k].items.map(([n, q]) => esc(n) + (q > 1 ? ' × ' + q : '')).join(', ') + '. ' + esc(p[k].when) : '';
   $('tune-prize').innerHTML = flag('tune');
   $('lms-prize').innerHTML = flag('lms');
-  $('raffle-prize').innerHTML = '<b>' + count(raffleItems) + ' prizes in ' + rounds.length + ' draws</b>, spread through the reception up to the fireworks. Open the raffle page at each draw; it picks up with the next prize.';
+  $('raffle-prize').innerHTML = '<b>' + count(raffleItems) + ' prizes in ' + rounds.length + ' draws</b>, spread through the reception up to the end of the night. Open the raffle page at each draw; it picks up with the next prize.';
 }
 
 function load() {

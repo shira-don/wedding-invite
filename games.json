@@ -1,18 +1,18 @@
 {
-  "block": "7:25 – 8:10 PM",
+  "block": "7:35 – 8:20 PM",
   "runOrder": [
     [
-      "7:25 PM",
+      "7:35 PM",
       "Guess the Tune",
       "About 20 minutes"
     ],
     [
-      "7:45 PM",
+      "7:55 PM",
       "Last Man Standing",
       "About 12 minutes"
     ],
     [
-      "8:10 PM",
+      "8:20 PM",
       "Raffle draw 4 of 6",
       "3 prizes. The other draws are spread through the reception (see Raffle)",
       "raffle.html"
@@ -52,33 +52,33 @@
   },
   "raffleDraws": [
     [
-      "6:12 PM",
+      "6:22 PM",
       "After the host's welcome and prayer",
       2
     ],
     [
-      "6:55 PM",
+      "7:05 PM",
       "After the dinner messages",
       2
     ],
     [
-      "7:20 PM",
+      "7:30 PM",
       "After the parent dances, before the games",
       2
     ],
     [
-      "8:10 PM",
+      "8:20 PM",
       "After the games",
       3
     ],
     [
-      "8:33 PM",
+      "8:43 PM",
       "After the thank-you speech, before the after party",
       2
     ],
     [
       "9:00 PM",
-      "End of the after party, before guests head to the garden for the fireworks",
+      "End of the after party, the last draw of the night",
       2
     ]
   ],
