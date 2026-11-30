@@ -19,8 +19,8 @@ const COORDINATOR_CONTACT = 'us or our wedding coordinator';
 const PH_MOBILE_RE = /^(09\d{9}|\+639\d{9})$/;
 
 // RSVP closes end of this day (PH time). Past it, the form is replaced with a notice.
-const RSVP_DEADLINE = new Date('2026-11-22T23:59:59+08:00');
-const RSVP_DEADLINE_LABEL = 'November 22, 2026';
+const RSVP_DEADLINE = new Date('2026-12-05T23:59:59+08:00');
+const RSVP_DEADLINE_LABEL = 'December 5, 2026';
 
 let currentGroup = null;   // { headId, members: [{ id, name, role, response }] }
 
