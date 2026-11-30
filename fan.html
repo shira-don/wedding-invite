@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Program Fan — Shira &amp; Leendon</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%AA%AD%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="fonts/google-fonts.css" />
+<link rel="stylesheet" href="fonts/font-awesome.css" />
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9d4cb; font-family: 'Montserrat', sans-serif; color: #3a3a3a; }
+
+  .bar { max-width: 297mm; margin: 0 auto; padding: 1.4rem 1rem 1rem; font-size: .82rem; line-height: 1.7; color: #4a453e; }
+  .bar h1 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 2rem; color: #5e4590; }
+  .bar button { margin-top: .6rem; padding: .55rem 1.3rem; border: 0; border-radius: 4px; background: #7b5ea7; color: #fff;
+    font: 500 .75rem 'Montserrat', sans-serif; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; }
+  .tag { max-width: 297mm; margin: 0 auto .4rem; padding: 0 1rem; font-size: .68rem; letter-spacing: 1.5px; text-transform: uppercase; color: #6b655c; }
+
+  /* Two identical fans per A4 landscape sheet; the dashed outline is the cut line. */
+  .sheet { width: 297mm; height: 210mm; margin: 0 auto 1.6rem; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    display: flex; justify-content: center; align-items: center; gap: 7mm; break-after: page; }
+  .fan { position: relative; width: 140mm; height: 190mm; border-radius: 16mm 16mm 9mm 9mm; overflow: hidden;
+    outline: .2mm dashed #b9b2a6; outline-offset: 0; background: #fbf8f1; }
+
+  .front { display: flex; flex-direction: column; align-items: center; padding: 11mm 9mm 9mm; }
+  .front .mono { height: 15mm; }
+  .front h2 { margin-top: 3mm; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 23pt; letter-spacing: 4px; color: #5e4590; }
+  .front .sub { margin-top: 1mm; font-size: 6.4pt; letter-spacing: 2.2px; text-transform: uppercase; color: #8a8398; }
+
+  .tl { position: relative; width: 100%; margin-top: 10mm; display: grid; grid-template-columns: 1fr 14mm 1fr; row-gap: 7.6mm; }
+  .tl::before { content: ''; position: absolute; left: 50%; top: -2mm; bottom: -2mm; width: .45mm; margin-left: -.225mm; background: #5e4590; border-radius: 1mm; }
+  .tl::after { content: ''; position: absolute; left: 50%; bottom: -3.4mm; width: 2.4mm; height: 2.4mm; margin-left: -1.2mm; border-radius: 50%; background: #5e4590; }
+  .ev { display: flex; align-items: center; gap: 1.6mm; }
+  .ev.l { grid-column: 1; justify-content: flex-end; text-align: right; }
+  .ev.r { grid-column: 3; justify-content: flex-start; text-align: left; }
+  .ic { grid-row: auto; display: flex; align-items: center; font-size: 19pt; color: #52734d; }
+  .ic.l { grid-column: 1; justify-content: flex-end; padding-right: 4mm; }
+  .ic.r { grid-column: 3; justify-content: flex-start; padding-left: 4mm; }
+  .ev b { display: block; font-weight: 600; font-size: 11.5pt; letter-spacing: 2px; color: #2f2a3a; }
+  .ev small { display: block; margin-top: .5mm; font-size: 6.6pt; letter-spacing: 1.2px; text-transform: uppercase; color: #6c6578; line-height: 1.35; }
+  .ev .t { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 12.5pt; color: #5e4590; white-space: nowrap; }
+  .ev .dots { flex: 1; min-width: 6mm; border-top: .35mm dotted #5e4590; align-self: center; }
+  .ev.l .dots { margin-right: -7mm; }   /* reach the centre line */
+  .ev.r .dots { margin-left: -7mm; }
+
+  .front .names { margin-top: auto; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 14pt; letter-spacing: 3px; color: #5e4590; }
+  .front .when { margin-top: .8mm; font-size: 6.4pt; letter-spacing: 2.2px; text-transform: uppercase; color: #52734d; }
+
+  .back img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  @media print {
+    body { background: none; }
+    .bar, .tag { display: none; }
+    .sheet { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <h1>Program Fan</h1>
+    <p>Two fans per A4 sheet, 140 × 190 mm each. Page 1 is the front (the day's schedule), page 2 the back (the portrait monogram).
+      Print on cream or white cardstock, <b>A4 landscape, 100% scale (Actual size), margins None</b>, double-sided flipping on the short edge. Cut along the dashed outline and glue a wooden handle to the back.</p>
+    <button type="button" onclick="print()">Print</button>
+  </div>
+
+  <template id="front">
+    <div class="fan front">
+      <img class="mono" src="images/pegs/monogram-purple.png" alt="SL monogram" />
+      <h2>OUR WEDDING DAY</h2>
+      <p class="sub">Here's how the day unfolds</p>
+      <div class="tl">
+        <div class="ev l"><span><b>WE DO</b><small>Ceremony<br />English Garden</small></span><span class="t">3:30 PM</span><span class="dots"></span></div>
+        <div class="ic r"><i class="fa-solid fa-ring"></i></div>
+
+        <div class="ic l"><i class="fa-solid fa-champagne-glasses"></i></div>
+        <div class="ev r"><span class="dots"></span><span class="t">5:00 PM</span><span><b>WE TOAST</b><small>Cocktail hour<br />&amp; photos</small></span></div>
+
+        <div class="ev l"><span><b>WE DANCE</b><small>First dance<br />&amp; fireworks</small></span><span class="t">6:10 PM</span><span class="dots"></span></div>
+        <div class="ic r"><i class="fa-solid fa-burst"></i></div>
+
+        <div class="ic l"><i class="fa-solid fa-bell-concierge"></i></div>
+        <div class="ev r"><span class="dots"></span><span class="t">6:25 PM</span><span><b>WE EAT</b><small>Dinner, messages<br />&amp; cake</small></span></div>
+
+        <div class="ev l"><span><b>WE PLAY</b><small>Games<br />&amp; raffle draws</small></span><span class="t">7:35 PM</span><span class="dots"></span></div>
+        <div class="ic r"><i class="fa-solid fa-dice"></i></div>
+
+        <div class="ic l"><i class="fa-solid fa-music"></i></div>
+        <div class="ev r"><span class="dots"></span><span class="t">8:45 PM</span><span><b>WE PARTY</b><small>After party<br />until 9:05</small></span></div>
+      </div>
+      <p class="names">SHIRA &amp; LEENDON</p>
+      <p class="when">December 6, 2026 · Soirée Events Place</p>
+    </div>
+  </template>
+  <template id="back">
+    <div class="fan back"><img src="images/pegs/monogram-portrait.png" alt="Portrait monogram with flowers" /></div>
+  </template>
+
+  <p class="tag">Page 1 · front</p>
+  <section class="sheet" id="sheet-front"></section>
+  <p class="tag">Page 2 · back</p>
+  <section class="sheet" id="sheet-back"></section>
+<script>
+  const fill = (sheet, tpl) => { const t = document.getElementById(tpl).content; for (let i = 0; i < 2; i++) document.getElementById(sheet).append(t.cloneNode(true)); };
+  fill('sheet-front', 'front');
+  fill('sheet-back', 'back');
+</script>
+</body>
+</html>
