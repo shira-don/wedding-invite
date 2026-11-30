@@ -155,6 +155,7 @@
       <h2>Dashboard</h2>
       <p class="dash-sec">Day-of</p>
       <div class="dash-grid">
+        <a class="dash-tile" href="images/compressed/glam-schedule.jpg" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true">💄</span><span><b>Glam schedule</b><small>Entourage hair and makeup, 9:00 AM – 2:30 PM</small></span></a>
         <a class="dash-tile" href="photos.html" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true">📷</span><span><b>Photo order</b><small>Who goes in each group after the ceremony</small></span></a>
         <a class="dash-tile" href="seat-plan.html" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true">🪑</span><span><b>Seat plan</b><small>Find a guest's table</small></span></a>
       </div>
@@ -309,7 +310,7 @@ function renderData(d, directory) {
   suppliers = stationsMerge(d.suppliers, directory);
   $('times').innerHTML = (d.times || []).map(row => typeof row === 'string' ? '<li class="sec">' + esc(row) + '</li>' :   // a plain string is a section heading
     '<li><b>' + esc(row[0]) + '</b></li><li' + (row[3] ? ' class="key"' : '') + '>' + esc(row[1]) + (row[2] ? ' <span>· ' + esc(row[2]) + '</span>' : '') +
-    (row[4] ? ' <a class="go" href="' + esc(row[4]) + '" target="_blank" rel="noopener">Open the ' + (/games/.test(row[4]) ? 'games page' : /photos/.test(row[4]) ? 'photo order' : /idle/.test(row[4]) ? 'LED idle screen' : 'raffle page') + ' →</a>' : '') + '</li>').join('');
+    (row[4] ? ' <a class="go" href="' + esc(row[4]) + '" target="_blank" rel="noopener">Open the ' + (/games/.test(row[4]) ? 'games page' : /photos/.test(row[4]) ? 'photo order' : /idle/.test(row[4]) ? 'LED idle screen' : /glam/.test(row[4]) ? 'glam schedule' : 'raffle page') + ' →</a>' : '') + '</li>').join('');
   $('notes').innerHTML = (d.notes || []).map(n => '<li>' + esc(n) + '</li>').join('');
   renderLists();
   ['venue', 'upper', 'ground'].forEach(map => { const svg = $('map-' + map); if (svg) stationsDraw(svg, suppliers.filter(s => s.map === map), true); });
