@@ -114,115 +114,124 @@
       "Cocktail area"
     ],
     [
-      "5:30 – 5:40 PM",
-      "Couple's break upstairs; guests guided to the reception"
-    ],
-    [
-      "5:40 PM",
-      "Couple greets guests at the reception entrance; pre-nup slideshow",
-      "Entrance ②"
-    ],
-    "Reception · Main hall",
-    [
-      "6:05 PM",
-      "Guests to the right side of the garden; couple up to the balcony",
-      "Guide guests out of the hall to the garden",
+      "5:30 – 6:05 PM",
+      "Couple's break upstairs, out of sight; cocktails continue in the garden",
+      "",
       false
     ],
     [
+      "6:00 PM",
+      "Guests guided from the cocktail garden to the parking area for the fireworks",
+      "The couple doesn't meet guests before the fireworks",
+      false
+    ],
+    [
+      "6:05 PM",
+      "Couple goes up to the balcony",
+      "",
+      false
+    ],
+    "Reception · Main hall",
+    [
       "6:10 PM",
       "Fireworks; couple's private first dance on the balcony",
-      "About 10 minutes; then guests head back into the hall",
+      "Guests watch from the parking area",
       true
     ],
     [
       "6:20 PM",
+      "Couple comes down and welcomes guests at the reception entrance; pre-nup slideshow",
+      "Entrance ②; guests come in from the parking area and settle in",
+      true
+    ],
+    [
+      "6:30 PM",
       "Host's welcome and prayer"
     ],
     [
-      "6:22 PM",
+      "6:32 PM",
       "Raffle draw 1 of 6 · 2 prizes",
       "Right after the prayer. Coordinate with the LED tech to put the raffle page on the LED wall",
       true,
       "raffle.html"
     ],
     [
-      "6:25 PM",
+      "6:35 PM",
       "Dinner is served (Acsions dinner set)",
       "",
       false,
       "idle-petals.html"
     ],
     [
-      "6:55 PM",
+      "7:05 PM",
       "Messages mid-dinner (capped at 4)"
     ],
     [
-      "7:05 PM",
+      "7:15 PM",
       "Raffle draw 2 of 6 · 2 prizes",
       "After the last message. Coordinate with the LED tech to put the raffle page on the LED wall",
       true,
       "raffle.html"
     ],
     [
-      "7:10 PM",
+      "7:20 PM",
       "Cake cutting and toast"
     ],
     [
-      "7:25 PM",
+      "7:35 PM",
       "Parent dances",
       "",
       true
     ],
     [
-      "7:30 PM",
+      "7:40 PM",
       "Raffle draw 3 of 6 · 2 prizes",
       "After the parent dances, before the games. Coordinate with the LED tech to put the raffle page on the LED wall",
       true,
       "raffle.html"
     ],
     [
-      "7:35 – 8:20 PM",
+      "7:45 – 8:30 PM",
       "Games: Guess the Tune, then Last Man Standing",
       "Host runs them from the games page",
       false,
       "games.html"
     ],
     [
-      "8:20 PM",
+      "8:30 PM",
       "Raffle draw 4 of 6 · 3 prizes",
       "After the games. Coordinate with the LED tech to put the raffle page on the LED wall",
       true,
       "raffle.html"
     ],
     [
-      "8:30 PM",
+      "8:40 PM",
       "Same-day edit (SDE) screening"
     ],
     [
-      "8:40 PM",
+      "8:50 PM",
       "Thank-you speech"
     ],
     [
-      "8:43 PM",
+      "8:53 PM",
       "Raffle draw 5 of 6 · 2 prizes",
       "After the thank-you speech. Coordinate with the LED tech to put the raffle page on the LED wall",
       true,
       "raffle.html"
     ],
     [
-      "8:45 – 9:05 PM",
+      "8:55 – 9:15 PM",
       "Short after party (playlist)"
     ],
     [
-      "9:00 PM",
+      "9:10 PM",
       "Raffle draw 6 of 6 · 2 prizes",
       "Final draw, grand prize last. Coordinate with the LED tech to put the raffle page on the LED wall",
       true,
       "raffle.html"
     ],
     [
-      "9:05 PM",
+      "9:15 PM",
       "Program ends",
       "",
       false
