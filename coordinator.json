@@ -141,22 +141,34 @@
     [
       "6:20 PM",
       "Couple comes down and welcomes guests at the reception entrance; pre-nup slideshow",
-      "Entrance ②; guests come in from the parking area and settle in",
+      "Entrance ②; guests come in from the parking area, settle in and explore the booths",
       true
     ],
     [
-      "6:30 PM",
+      "6:40 PM",
       "Host's welcome and prayer"
     ],
     [
-      "6:32 PM",
+      "6:42 PM",
       "Raffle draw 1 of 6 · 2 prizes",
       "Right after the prayer. Coordinate with the LED tech to put the raffle page on the LED wall",
       true,
       "raffle.html"
     ],
     [
-      "6:35 PM",
+      "6:45 PM",
+      "Song performance by the best man, Engr. Jeremy Brent Rojo",
+      "",
+      true
+    ],
+    [
+      "6:52 PM",
+      "Song performance by Christopher Capua",
+      "",
+      true
+    ],
+    [
+      "7:00 PM",
       "Dinner is served (Acsions dinner set)",
       "",
       false,
