@@ -317,6 +317,8 @@ function seatTable(t) {
   const families = [...new Set(adults.map(g => g.group))].map(k => adults.filter(g => g.group === k));
   if (LONG.has(t.id)) seatLong(t, families, taken);
   else seatRound(cap, families, taken);
+  // Close the gaps left by removed guests: same order, seats numbered 1, 2, 3… with none skipped.
+  adults.filter(g => g.seat).sort((a, b) => a.seat - b.seat).forEach((g, i) => { g.seat = i + 1; });
   t.order = adults.slice().sort((a, b) => (a.seat || 999) - (b.seat || 999));
   t.guests.forEach((g, i) => {   // a baby is listed after the guest above them in the sheet, usually a parent
     if (!g.baby) return;
