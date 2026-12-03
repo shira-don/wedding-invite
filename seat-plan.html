@@ -293,7 +293,7 @@ function buildTables(guests) {
   UNASSIGNED = [];
   guests.forEach(g => {
     const id = tableLabel(g.table);
-    if (!id) { UNASSIGNED.push(g.name); return; }
+    if (!id) { if (!/^(shira mae sulmaca|leendon lloyd dimamay)\b/i.test(g.name.trim())) UNASSIGNED.push(g.name); return; }   // the couple sit at their own table
     if (!by.has(id)) by.set(id, []);
     by.get(id).push({ name: g.name, baby: !!g.highChair, group: g.group || 0, pin: parseInt(String(g.seat || '').replace(/\D/g, ''), 10) || 0, seat: 0 });
   });
