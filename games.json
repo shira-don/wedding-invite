@@ -21,7 +21,7 @@
   "prizes": {
     "tune": {
       "label": "Guess the Tune",
-      "when": "One per song. The winner picks one.",
+      "when": "One per round until all 10 are gone, the 2 kids' rounds included. The winner picks one. Songs left after that are spares.",
       "items": [
         [
           "₱500 Starbucks gift card",
@@ -29,7 +29,7 @@
         ],
         [
           "Michaela gift set",
-          7
+          5
         ]
       ]
     },
@@ -215,13 +215,36 @@
   "tune": {
     "rules": [
       "Play as yourself, not as a table.",
-      "Each song plays a 10-second clip from YouTube. Every one is a song the band played earlier tonight.",
+      "Each song plays a 10-second clip from YouTube.",
+      "Songs 1 and 2 are for the kids: only kids stand up and shout (parents can help with the title). The rest are songs the band played earlier tonight, for everyone.",
       "First to stand up and shout the right title wins that round. The host points to whoever stood first; a wrong guess passes to the next person standing.",
       "Each round's winner comes up and picks a prize from the prize table.",
       "Once you've won, you sit out the rest of the songs, so more guests get a chance to win.",
       "Nobody gets it? Play Hint 2, then Hint 3 (keys 2 and 3): later parts of the same song. Still nothing? Reveal the answer (the song plays on)."
     ],
     "songs": [
+      {
+        "title": "Witch Doctor",
+        "artist": "David Seville",
+        "note": "Kids only: only kids stand up and shout",
+        "kids": true,
+        "youtube": "https://youtu.be/BD9QqlrjSgU",
+        "start": "0:00",
+        "start2": "0:45",
+        "start3": "1:15",
+        "length": 10
+      },
+      {
+        "title": "Golden",
+        "artist": "HUNTR/X (KPop Demon Hunters)",
+        "note": "Kids only: only kids stand up and shout",
+        "kids": true,
+        "youtube": "https://youtu.be/yebNIHKAC4A",
+        "start": "0:00",
+        "start2": "0:45",
+        "start3": "1:15",
+        "length": 10
+      },
       {
         "title": "Just the Way You Are",
         "artist": "Billy Joel",

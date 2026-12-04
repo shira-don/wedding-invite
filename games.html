@@ -386,7 +386,7 @@ function slidesFor(d) {
     const songs = d.tune.songs.filter(s => !/^to follow$/i.test(s.title));
     return [['<p class="s-kicker">Game time</p><h1 class="s-title">Guess the Tune</h1><p class="s-line">Play as yourself: first to stand and shout the title wins the round. Winners sit out the rest of the songs.</p>']]
       .concat(songs.map((s, n) => {
-        const head = '<p class="s-kicker">Song ' + (n + 1) + ' of ' + songs.length + '</p>';
+        const head = '<p class="s-kicker">Song ' + (n + 1) + ' of ' + songs.length + (s.kids ? ' · Kids only!' : '') + '</p>';
         const reveal = '<p class="s-kicker">Song ' + (n + 1) + '</p><h1 class="s-title">' + esc(s.title) + '</h1><p class="s-line">' + esc(s.artist) + '</p>' +
           '<p class="s-kicker">Winner, come up for your prize!</p>';
         if (!clipOf(s).id) return [head + '<p class="s-big">♪</p><p class="s-q">Name that tune!</p>', reveal];
