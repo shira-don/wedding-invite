@@ -35,6 +35,8 @@
     .dash-tile { display: flex; gap: .65rem; align-items: center; padding: .6rem .75rem; border: 1px solid rgba(123,94,167,.3); border-radius: 12px;
       background: #faf7ff; color: #3a3a3a; text-decoration: none; }
     .dash-tile:hover, .dash-tile:focus-visible { border-color: #7b5ea7; background: #f3eef9; }
+    .dash-tile.hl { border: 2px solid #7b5ea7; background: #f3eef9; }
+    .dash-tile.hl .tag { display: inline-block; margin-top: .2rem; padding: 0 .45rem; border-radius: 999px; background: #7b5ea7; color: #fff; font-size: .58rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
     .dash-ic { font-size: 1.35rem; line-height: 1; }
     .dash-tile b { display: block; font-weight: 600; font-size: .85rem; color: #5e4590; }
     .dash-tile small { display: block; font-size: .7rem; color: #8a8398; line-height: 1.35; }
@@ -171,6 +173,7 @@
       </div>
       <p class="dash-sec">For vendors</p>
       <div class="dash-grid">
+        <a class="dash-tile hl" href="shotlist.html" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true">🎬</span><span><b>Shot list</b><small>Every shot to get, filtered for photo or video</small><span class="tag">Photo &amp; video teams</span></span></a>
         <a class="dash-tile" href="pegs.html#monograms" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true">💜</span><span><b>Monograms</b><small>Full-res files, transparent PNGs</small></span></a>
         <a class="dash-tile" href="pegs.html#flowers" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true">💐</span><span><b>Flowers &amp; set-up</b><small>Flowers, car, aisle, cakes</small></span></a>
         <a class="dash-tile" href="pegs.html#prenup" target="_blank" rel="noopener"><span class="dash-ic" aria-hidden="true">🖼️</span><span><b>Pre-nup photos</b><small>Highlights and full-res downloads</small></span></a>
